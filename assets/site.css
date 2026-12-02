@@ -1306,16 +1306,14 @@ details[open] .accordion__icon::after {
   min-height: 100vh;
   min-height: 100svh;
   padding-top: calc(var(--nav-height) + var(--spacing-60));
-  padding-bottom: var(--spacing-40);
+  padding-bottom: var(--spacing-100);
   isolation: isolate;
 }
-/* The brand Night gradient (Midnats Blå → Petroleumsblå) as an inset gallery
-   panel on the Ivory page */
+/* The brand Night gradient (Midnats Blå → Petroleumsblå), full bleed and square */
 .hero__sky {
   position: absolute;
   z-index: -1;
-  inset: 0 var(--spacing-12) 0;
-  border-radius: 0 0 var(--radius-featurecards) var(--radius-featurecards);
+  inset: 0;
   background: var(--gradient-night);
 }
 
@@ -1406,11 +1404,7 @@ details[open] .accordion__icon::after {
 @media (max-width: 639px) {
   .hero {
     padding-top: calc(var(--nav-height) + var(--spacing-40));
-    padding-bottom: var(--spacing-16);
-  }
-  .hero__sky {
-    inset-inline: 0;
-    border-radius: 0 0 var(--radius-3xl) var(--radius-3xl);
+    padding-bottom: var(--spacing-60);
   }
   .hero__intro {
     gap: var(--spacing-24);
@@ -2356,7 +2350,7 @@ details[open] .accordion__icon::after {
   position: relative;
   isolation: isolate;
   padding-top: calc(var(--nav-height) + var(--spacing-120));
-  padding-bottom: var(--spacing-40);
+  padding-bottom: var(--spacing-100);
 }
 .page-hero__inner {
   display: grid;
@@ -2431,7 +2425,7 @@ details[open] .accordion__icon::after {
 @media (max-width: 639px) {
   .page-hero {
     padding-top: calc(var(--nav-height) + var(--spacing-60));
-    padding-bottom: var(--spacing-16);
+    padding-bottom: var(--spacing-60);
   }
   .page-hero__inner {
     gap: var(--spacing-24);
