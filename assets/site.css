@@ -37,25 +37,22 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* ---------- Colors ---------- */
-  --color-iris-gleam: #847dff;
-  --color-cyan-signal: #00b3dd;
-  --color-pale-iris: #d1c9ff;
-  --color-deep-iris: #4b49aa;
-  --color-orchid-bloom: #dd90d8;
-  --color-periwinkle: #90b8f0;
-  --color-obsidian: #0f1011;
-  --color-abyss: #090a0b;
-  --color-graphite: #2e2e2e;
-  --color-steel: #3f4041;
-  --color-silver: #cacaca;
-  --color-fog: #6a6b6b;
-  --color-ash: #9f9fa0;
-  --color-cloud: #f5f5f7;
-  --color-pure: #ffffff;
-  --color-void: #000000;
+  /* ---------- Brand palette (Brand Guideline 2026, "Farvepalette") ----------
+     eksklusiv · dybde · intuition · ro · klarhed · blød luksus
+     Five colours, nothing else. Text: Midnats Blå on light grounds,
+     Warm Ivory on dark grounds (guide pp. 8–10). */
+  --brand-ivory: #faf8f0;      /* Warm Ivory */
+  --brand-midnight: #0b1d3a;   /* Midnats Blå */
+  --brand-petrol: #1c3a5e;     /* Petroleumsblå */
+  --brand-stone: #d9d5c9;      /* Stone */
+  --brand-champagne: #b7a98a;  /* Soft Champagne */
+
+  /* Derived tints — mixes of the five, never new hues */
+  --brand-stone-soft: #eae6dc;                                          /* Stone 50 % on Ivory: the moodboard's panel tone */
+  --brand-petrol-muted: color-mix(in srgb, #1c3a5e 80%, #faf8f0);       /* quiet text on light, ≥ 5:1 */
+  --brand-field: color-mix(in srgb, #0b1d3a 50%, #faf8f0);              /* input borders on light, 3.3:1 */
 
   /* ---------- Typography — families ----------
      Google Fonts only. DESIGN.md's Lyon Display and Suisse Int'l are commercial,
@@ -76,6 +73,10 @@
   --leading-body-sm: 1.67;
   --text-body: 16px;
   --leading-body: 1.5;
+  /* One body style for all running text on the site (Inter Regular, Petroleumsblå
+     on light / Stone on dark). Leads, paragraphs, card copy, lists, notes: all of it. */
+  --text-copy: 17px;
+  --leading-copy: 1.7;
   --text-subheading: 18px;
   --leading-subheading: 1.5;
   --tracking-subheading: 0px;
@@ -142,72 +143,20 @@
   --radius-categorytiles: 30px;
 
   /* ---------- Shadow (single token — the system is flat) ---------- */
-  --shadow-lg: rgba(0, 0, 0, 0.2) 0px 18px 20px 0px;
+  --shadow-lg: rgba(11, 29, 58, 0.16) 0px 18px 20px 0px;
 
-  /* ---------- Surfaces ----------
-     DESIGN.md lists Graphite Card as "#2e2e2" (5-digit, invalid);
-     the color table defines Graphite as #2e2e2e, used here. */
-  --surface-obsidian-canvas: #0f1011;
-  --surface-abyss: #090a0b;
-  --surface-graphite-card: var(--color-graphite);
-  --surface-steel-hover: #3f4041;
-  --surface-silver-inverted: #cacaca;
-
-  /* ---------- Gradients (the only two allowed) ---------- */
-  --gradient-dark-chrome: linear-gradient(135deg, rgb(43, 43, 44), rgb(19, 19, 19));
-  /* Sky Atmosphere, smoothed: the DS colours (Obsidian rgb(15,16,17) → rgb(26,71,136) → rgb(64,138,193))
-     on an eased monotone curve in OKLab, sampled every 5 %. The DS original has four straight segments
-     whose corners at 18/37/69 % read as hard bands. */
-  --gradient-sky-atmosphere: linear-gradient(
-    rgb(15, 16, 17) 0%,
-    rgb(15, 17, 20) 5%,
-    rgb(16, 21, 30) 10%,
-    rgb(17, 27, 44) 15%,
-    rgb(19, 34, 62) 20%,
-    rgb(20, 42, 81) 25%,
-    rgb(21, 51, 101) 30%,
-    rgb(22, 59, 119) 35%,
-    rgb(25, 68, 132) 40%,
-    rgb(28, 76, 141) 45%,
-    rgb(33, 85, 149) 50%,
-    rgb(38, 94, 158) 55%,
-    rgb(43, 104, 166) 60%,
-    rgb(49, 113, 174) 65%,
-    rgb(54, 122, 180) 70%,
-    rgb(58, 129, 186) 75%,
-    rgb(62, 134, 190) 80%,
-    rgb(64, 137, 193) 85%,
-    rgb(64, 138, 193) 90%,
-    rgb(64, 138, 193) 95%,
-    rgb(64, 138, 193) 100%
+  /* ---------- Gradients ----------
+     Night: Midnats Blå into Petroleumsblå on a soft ease (hero panels, final CTA).
+     Descent: the same two colours turned over (motif cards: light at the top, text in the deep end). */
+  --gradient-night: linear-gradient(
+    #0b1d3a 0%,
+    #0c1f3d 20%,
+    #102643 40%,
+    #152e4e 60%,
+    #193557 80%,
+    #1c3a5e 100%
   );
-
-  /* Sky Atmosphere turned over for the Tilgang cards: light sky blue at the top,
-     through the DS mid-blue rgb(26,71,136), down to a deep near-black blue that
-     carries the text (Ash body text passes AA from ~58 % down). Same OKLab spline. */
-  --gradient-sky-descent: linear-gradient(
-    rgb(64, 138, 193) 0%,
-    rgb(63, 136, 192) 5%,
-    rgb(60, 132, 188) 10%,
-    rgb(56, 126, 183) 15%,
-    rgb(51, 117, 177) 20%,
-    rgb(46, 108, 169) 25%,
-    rgb(41, 99, 161) 30%,
-    rgb(35, 89, 153) 35%,
-    rgb(31, 80, 145) 40%,
-    rgb(27, 72, 137) 45%,
-    rgb(24, 65, 129) 50%,
-    rgb(21, 58, 119) 55%,
-    rgb(19, 51, 106) 60%,
-    rgb(18, 44, 92) 65%,
-    rgb(16, 37, 79) 70%,
-    rgb(15, 31, 65) 75%,
-    rgb(13, 26, 53) 80%,
-    rgb(12, 21, 43) 85%,
-    rgb(11, 18, 35) 90%,
-    rgb(10, 16, 30) 95%,
-    rgb(10, 15, 28) 100%
-  );
+  --gradient-descent: linear-gradient(#1c3a5e 0%, #173252 40%, #0f2645 75%, #0b1d3a 100%);
 
   /* ---------- Motion ---------- */
   --duration-quick: 0.2s;
@@ -216,36 +165,107 @@
   --ease-atmospheric: cubic-bezier(0.455, 0.03, 0.515, 0.955);
   --duration-reveal: 1.2s;
 
-  /* ---------- Glass (nav) ---------- */
-  --glass-fill: rgba(255, 255, 255, 0.1);
   --glass-blur: blur(24px);
-  --chip-fill: rgba(255, 255, 255, 0.12);
-  --chip-border: rgba(255, 255, 255, 0.15);
-  --pill-fill: rgba(255, 255, 255, 0.2);
 
   /* =====================================================================
-     Semantic aliases (MIKKELSEN mind layer) — map roles onto DS tokens
+     Semantic colour roles. Light is the default (Warm Ivory page);
+     dark surfaces re-declare the same roles below, so every component
+     adapts by where it sits.
      ===================================================================== */
-  --bg-canvas: var(--surface-obsidian-canvas);
-  --bg-band: var(--surface-abyss);
-  --bg-raised: var(--surface-graphite-card);
-  --bg-hover: var(--surface-steel-hover);
-  --bg-inverted: var(--surface-silver-inverted);
+  --bg-canvas: var(--brand-ivory);
+  --bg-band: var(--brand-stone-soft);
+  --bg-raised: var(--brand-stone-soft);
+  --bg-hover: var(--brand-stone);
 
-  --fg-primary: var(--color-pure);
-  --fg-heading: var(--color-cloud);
-  --fg-body: var(--color-ash);
-  /* Fog is ~3.6:1 on Obsidian — only for ≥18px or non-essential text */
-  --fg-muted: var(--color-fog);
-  --fg-on-light: var(--color-void);
+  --fg-heading: var(--brand-midnight);
+  --fg-body: var(--brand-petrol);
+  --fg-muted: var(--brand-petrol-muted);
+  --fg-accent: var(--brand-petrol);
+  --accent: var(--brand-champagne);       /* fine rules, dots, nodes — decorative only on light */
 
-  --line: rgba(255, 255, 255, 0.12);
-  --line-strong: rgba(255, 255, 255, 0.24);
+  --line: rgba(11, 29, 58, 0.12);
+  --line-strong: rgba(11, 29, 58, 0.26);
+  --field-border: var(--brand-field);
+
+  --btn-bg: var(--brand-midnight);
+  --btn-fg: var(--brand-ivory);
+  --btn-bg-hover: var(--brand-petrol);
+  --focus: var(--brand-midnight);
+
+  --glass-fill: rgba(11, 29, 58, 0.05);
+  --chip-fill: rgba(11, 29, 58, 0.04);
+  --chip-border: rgba(11, 29, 58, 0.14);
+  --header-glass: rgba(250, 248, 240, 0.82);
+
+  --motif-stroke: var(--brand-midnight);
+  --motif-node: var(--brand-petrol);
 
   /* Responsive gutter: 16 → 24 → 40 (spacing tokens) */
   --gutter: var(--spacing-16);
   --section-space: var(--spacing-60);
   --nav-height: 68px; /* = --spacing-68 */
+}
+
+/* Dark surfaces: Midnats Blå / Petroleumsblå grounds carry Warm Ivory type,
+   Stone body copy and Soft Champagne details (champagne passes 7.2:1 here). */
+.theme-dark,
+.hero,
+.page-hero,
+.final-cta,
+.site-footer,
+.site-header:not(.is-scrolled):not(.is-open),
+.tile--iris,
+.tile--deep,
+.quote__tile,
+.inverted,
+.pair,
+.soon,
+.leadership__figure {
+  --bg-raised: rgba(250, 248, 240, 0.06);
+  --bg-hover: rgba(250, 248, 240, 0.1);
+  --fg-heading: var(--brand-ivory);
+  --fg-body: var(--brand-stone);
+  --fg-muted: var(--brand-champagne);
+  --fg-accent: var(--brand-champagne);
+  --line: rgba(250, 248, 240, 0.14);
+  --line-strong: rgba(250, 248, 240, 0.3);
+  --field-border: rgba(250, 248, 240, 0.4);
+  --btn-bg: var(--brand-ivory);
+  --btn-fg: var(--brand-midnight);
+  --btn-bg-hover: var(--brand-stone);
+  --focus: var(--brand-ivory);
+  --glass-fill: rgba(250, 248, 240, 0.07);
+  --chip-fill: rgba(250, 248, 240, 0.08);
+  --chip-border: rgba(250, 248, 240, 0.18);
+  --motif-stroke: var(--brand-ivory);
+  --motif-node: var(--brand-champagne);
+  color: var(--fg-body);
+}
+
+/* Light surfaces inside the page (also resets anything nested in a dark one) */
+.theme-light,
+.tile--pale,
+.tile--graphite,
+.tile--champagne {
+  --bg-raised: var(--brand-ivory);
+  --fg-heading: var(--brand-midnight);
+  --fg-body: var(--brand-petrol);
+  --fg-muted: var(--brand-petrol-muted);
+  --fg-accent: var(--brand-petrol);
+  --line: rgba(11, 29, 58, 0.14);
+  --line-strong: rgba(11, 29, 58, 0.28);
+  --btn-bg: var(--brand-midnight);
+  --btn-fg: var(--brand-ivory);
+  --btn-bg-hover: var(--brand-petrol);
+  --focus: var(--brand-midnight);
+  --motif-stroke: var(--brand-midnight);
+  --motif-node: var(--brand-petrol);
+}
+
+/* Bands (Stone tint): raised cards flip to Ivory so they still lift off the ground */
+.section--band {
+  --bg-raised: var(--brand-ivory);
+  --bg-hover: var(--brand-stone);
 }
 
 @media (min-width: 640px) {
@@ -257,7 +277,7 @@
 @media (min-width: 1024px) {
   :root {
     --gutter: var(--spacing-40);
-    --section-space: var(--spacing-120);
+    --section-space: var(--spacing-140);
   }
 }
 
@@ -289,9 +309,9 @@ body {
   background: var(--bg-canvas);
   color: var(--fg-body);
   font-family: var(--font-suisse-intl);
-  font-size: var(--text-body);
+  font-size: var(--text-copy);
   font-weight: var(--font-weight-regular);
-  line-height: var(--leading-body);
+  line-height: var(--leading-copy);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -355,12 +375,12 @@ button {
 }
 
 ::selection {
-  background: var(--color-pure);
-  color: var(--color-void);
+  background: var(--brand-midnight);
+  color: var(--brand-ivory);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-pure);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -371,8 +391,8 @@ button {
   top: -100px;
   z-index: 200;
   padding: var(--spacing-12) 18px;
-  background: var(--color-pure);
-  color: var(--color-void);
+  background: var(--brand-midnight);
+  color: var(--brand-ivory);
   border-radius: var(--radius-buttons);
 }
 .skip-link:focus {
@@ -431,11 +451,15 @@ button {
 }
 
 /* 2 — Sans: UI and reading */
-.subheading {
-  font-size: var(--text-subheading);
-  line-height: var(--leading-subheading);
-  letter-spacing: var(--tracking-subheading);
-  font-weight: var(--font-weight-light);
+/* Intro / lead paragraphs: the same body style as every other paragraph —
+   they stand out by position and measure, not by a second text style. */
+.subheading,
+.copy {
+  font-family: var(--font-suisse-intl);
+  font-size: var(--text-copy);
+  line-height: var(--leading-copy);
+  letter-spacing: 0;
+  font-weight: var(--font-weight-regular);
   color: var(--fg-body);
 }
 
@@ -445,10 +469,10 @@ button {
 }
 
 .prose > * + * {
-  margin-top: 1.1em;
+  margin-top: 1.25em;
 }
 .prose p {
-  max-width: 62ch;
+  max-width: 58ch;
 }
 .prose strong {
   color: var(--fg-heading);
@@ -482,7 +506,7 @@ button {
 .eyebrow__rule {
   width: var(--spacing-32);
   height: 1px;
-  background: var(--line-strong);
+  background: var(--accent);
 }
 
 /* ---------- Layout primitives ---------- */
@@ -511,6 +535,10 @@ button {
 
 .stack > * + * {
   margin-top: var(--stack-gap, var(--spacing-24));
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .center {
@@ -595,9 +623,10 @@ button {
   align-items: baseline;
   gap: 0.32em;
   font-family: var(--font-lyon-display);
-  color: var(--fg-primary);
+  color: var(--fg-heading);
   line-height: 1;
   white-space: nowrap;
+  transition: color 0.4s var(--ease-quick);
 }
 .wordmark__main {
   font-size: 17px;
@@ -608,7 +637,7 @@ button {
   font-style: italic;
   font-size: 19px;
   letter-spacing: 0;
-  color: var(--fg-body);
+  color: var(--fg-accent);
 }
 
 /* ---------- Buttons ---------- */
@@ -646,47 +675,41 @@ button {
   transform: translateX(3px);
 }
 
-/* Primary CTA — the only filled action: white on black, 21:1 */
-.btn--primary {
-  background: var(--color-pure);
-  color: var(--color-void);
+/* Primary CTA — the only filled action. Midnats Blå with Ivory type on light
+   grounds (15.8:1), Ivory with Midnats Blå type on dark grounds. */
+.btn--primary,
+.btn--ink {
+  background: var(--btn-bg);
+  color: var(--btn-fg);
 }
-.btn--primary:hover {
-  background: var(--color-cloud);
+.btn--primary:hover,
+.btn--ink:hover {
+  background: var(--btn-bg-hover);
   box-shadow: var(--shadow-lg);
 }
-.btn--primary:active {
-  background: var(--color-silver);
+.btn--primary:active,
+.btn--ink:active {
+  background: var(--btn-bg-hover);
+  box-shadow: none;
 }
 
 /* Ghost outline */
-.btn--ghost {
+.btn--ghost,
+.btn--ghost-ink {
   background: transparent;
-  border-color: var(--color-pure);
-  color: var(--color-pure);
+  border-color: var(--fg-heading);
+  color: var(--fg-heading);
 }
-.btn--ghost:hover {
+.btn--ghost:hover,
+.btn--ghost-ink:hover {
   background: var(--glass-fill);
 }
-.btn--ghost:active {
+.btn--ghost:active,
+.btn--ghost-ink:active {
   background: var(--bg-hover);
 }
-
-/* Dark-on-light variants for chromatic tiles & inverted cards */
-.btn--ink {
-  background: var(--color-void);
-  color: var(--color-pure);
-}
-.btn--ink:hover {
-  background: var(--color-graphite);
-}
-.btn--ghost-ink {
-  border-color: var(--color-void);
-  color: var(--color-void);
-}
-.btn--ghost-ink:hover {
-  background: rgba(0, 0, 0, 0.08);
-}
+/* .btn--ink / .btn--ghost-ink are kept as aliases: every button now takes its
+   colours from the surface it sits on. */
 
 .btn--lg {
   --btn-pad-y: 16px;
@@ -707,7 +730,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-8);
-  color: var(--fg-primary);
+  color: var(--fg-heading);
   padding-bottom: 2px;
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.45s var(--ease-atmospheric);
@@ -733,7 +756,7 @@ button {
   border-radius: var(--radius-full);
   background: var(--chip-fill);
   border: 1px solid var(--chip-border);
-  color: #fafafa;
+  color: var(--fg-heading);
   font-family: var(--font-roboto-mono);
   font-size: var(--text-mono-label);
   font-weight: var(--font-weight-medium);
@@ -745,8 +768,7 @@ button {
   width: 3px;
   height: 3px;
   border-radius: 50%;
-  background: currentColor;
-  opacity: 0.6;
+  background: var(--accent);
 }
 @media (max-width: 639px) {
   .pill {
@@ -785,7 +807,7 @@ button {
 }
 .site-header.is-scrolled .nav,
 .site-header.is-open .nav {
-  background: rgba(15, 16, 17, 0.55);
+  background: var(--header-glass);
   border-color: var(--line);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
@@ -813,9 +835,10 @@ button {
 }
 /* Nav Glass Button treatment on hover / current */
 .nav__item:hover,
-.nav__item.is-current {
+.nav__item.is-current,
+.nav__item[aria-current='page'] {
   background: var(--glass-fill);
-  border-color: var(--color-pure);
+  border-color: var(--fg-heading);
 }
 
 .nav__actions {
@@ -868,7 +891,7 @@ button {
   transform: rotate(-45deg);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .nav {
     padding-left: var(--spacing-24);
   }
@@ -879,7 +902,7 @@ button {
     display: none;
   }
 }
-@media (max-width: 899px) {
+@media (max-width: 1099px) {
   .nav__cta {
     display: none;
   }
@@ -893,7 +916,9 @@ button {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(var(--nav-height) + var(--spacing-48)) var(--gutter) var(--spacing-32);
+  gap: var(--spacing-40);
+  padding: calc(var(--nav-height) + var(--spacing-40)) var(--gutter) var(--spacing-32);
+  overflow-y: auto;
   background: var(--bg-canvas);
   opacity: 0;
   visibility: hidden;
@@ -916,7 +941,7 @@ button {
   gap: var(--spacing-16);
   padding-block: var(--spacing-8);
   font-family: var(--font-lyon-display);
-  font-size: clamp(40px, 11vw, 64px);
+  font-size: clamp(34px, 8.4vw, 56px);
   line-height: 1;
   letter-spacing: var(--tracking-display);
   color: var(--fg-heading);
@@ -937,6 +962,16 @@ button {
 .menu.is-open li:nth-child(2) .menu__link { transition-delay: 0.06s; }
 .menu.is-open li:nth-child(3) .menu__link { transition-delay: 0.12s; }
 .menu.is-open li:nth-child(4) .menu__link { transition-delay: 0.18s; }
+.menu.is-open li:nth-child(5) .menu__link { transition-delay: 0.24s; }
+.menu.is-open li:nth-child(6) .menu__link { transition-delay: 0.3s; }
+.menu.is-open li:nth-child(7) .menu__link { transition-delay: 0.36s; }
+.menu__link[aria-current='page'] {
+  font-style: italic;
+}
+.menu__link[aria-current='page'] .label {
+  font-style: normal;
+  color: var(--fg-heading);
+}
 .menu__foot {
   display: grid;
   gap: var(--spacing-24);
@@ -944,7 +979,7 @@ button {
 .menu__foot .btn {
   width: 100%;
 }
-@media (min-width: 900px) {
+@media (min-width: 1100px) {
   .menu {
     display: none;
   }
@@ -952,10 +987,10 @@ button {
 
 /* ---------- Feature category tile (chromatic) ---------- */
 .tile {
-  --tile-bg: var(--color-iris-gleam);
-  --tile-fg: var(--color-void);
-  --tile-muted: rgba(0, 0, 0, 0.72);
-  --tile-line: rgba(0, 0, 0, 0.18);
+  --tile-bg: var(--brand-midnight);
+  --tile-fg: var(--fg-heading);
+  --tile-muted: var(--fg-body);
+  --tile-line: var(--line);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -968,18 +1003,15 @@ button {
   isolation: isolate;
   overflow: hidden;
 }
-/* Light chromatic grounds carry black type (WCAG AA for body copy);
-   Deep Iris carries white. */
-.tile--iris { --tile-bg: var(--color-iris-gleam); }
-.tile--pale { --tile-bg: var(--color-pale-iris); }
-.tile--orchid { --tile-bg: var(--color-orchid-bloom); }
-.tile--periwinkle { --tile-bg: var(--color-periwinkle); }
-.tile--deep {
-  --tile-bg: var(--color-deep-iris);
-  --tile-fg: var(--color-pure);
-  --tile-muted: rgba(255, 255, 255, 0.82);
-  --tile-line: rgba(255, 255, 255, 0.24);
-}
+/* Brand grounds. Dark ones (Midnats Blå, Petroleumsblå) carry Ivory type;
+   light ones (Stone, Stone tint, Champagne) carry Midnats Blå — see the
+   theme scopes in 00-tokens.css. Class names are kept from v1. */
+.tile--iris { --tile-bg: var(--brand-midnight); }
+.tile--deep { --tile-bg: var(--brand-petrol); }
+.tile--pale { --tile-bg: var(--brand-stone); }
+.tile--graphite { --tile-bg: var(--brand-stone-soft); }
+.tile--champagne { --tile-bg: var(--brand-champagne); }
+.section--band .tile--graphite { --tile-bg: var(--brand-ivory); }
 
 .tile .label {
   color: var(--tile-fg);
@@ -1027,11 +1059,11 @@ button {
 .inverted {
   padding: var(--card-padding);
   border-radius: var(--radius-featurecards);
-  background: var(--bg-inverted);
-  color: var(--fg-on-light);
+  background: var(--brand-midnight);
+  color: var(--fg-body);
 }
 .inverted .label {
-  color: var(--fg-on-light);
+  color: var(--fg-accent);
 }
 
 /* ---------- Module (phone-mockup module framing) ---------- */
@@ -1104,7 +1136,7 @@ button {
   display: none;
 }
 .accordion summary:hover {
-  color: var(--color-pure);
+  color: var(--fg-accent);
 }
 .accordion__icon {
   position: relative;
@@ -1148,6 +1180,9 @@ details[open] .accordion__icon::after {
 .accordion details[open]::details-content {
   block-size: auto;
 }
+.accordion__body p + p {
+  margin-top: 0.75em;
+}
 .accordion__body {
   padding-bottom: var(--spacing-24);
   padding-right: var(--spacing-48);
@@ -1156,7 +1191,7 @@ details[open] .accordion__icon::after {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--bg-band);
+  background: var(--brand-midnight);
   padding-top: var(--section-space);
   padding-bottom: var(--spacing-32);
   overflow: hidden;
@@ -1191,6 +1226,16 @@ details[open] .accordion__icon::after {
 .footer__intro {
   grid-column: 1 / -1;
 }
+.footer__col .copy {
+  font-size: var(--text-copy);
+  line-height: var(--leading-copy);
+  color: var(--fg-body);
+}
+.footer__col .footer__mail {
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.2;
+  margin-top: var(--spacing-12);
+}
 .footer__mark {
   margin-top: var(--spacing-100);
   font-family: var(--font-lyon-display);
@@ -1203,7 +1248,7 @@ details[open] .accordion__icon::after {
   user-select: none;
 }
 .footer__mark em {
-  color: var(--fg-muted);
+  color: var(--accent);
 }
 .footer__bottom {
   display: flex;
@@ -1264,14 +1309,14 @@ details[open] .accordion__icon::after {
   padding-bottom: var(--spacing-40);
   isolation: isolate;
 }
-/* The DS "Sky Atmosphere" gradient as an inset gallery panel */
+/* The brand Night gradient (Midnats Blå → Petroleumsblå) as an inset gallery
+   panel on the Ivory page */
 .hero__sky {
   position: absolute;
   z-index: -1;
   inset: 0 var(--spacing-12) 0;
   border-radius: 0 0 var(--radius-featurecards) var(--radius-featurecards);
-  background: var(--gradient-sky-atmosphere);
-  opacity: 0.9;
+  background: var(--gradient-night);
 }
 
 .hero__intro {
@@ -1287,7 +1332,7 @@ details[open] .accordion__icon::after {
   font-size: 11px;
   font-weight: var(--font-weight-regular);
   letter-spacing: var(--tracking-label-wide);
-  color: var(--color-ash);
+  color: var(--fg-accent);
 }
 .hero__title {
   display: grid;
@@ -1298,7 +1343,7 @@ details[open] .accordion__icon::after {
 }
 .hero__lead {
   max-width: 560px;
-  color: var(--color-silver);
+  color: var(--fg-body);
 }
 .hero__actions {
   margin-top: var(--spacing-8);
@@ -1323,11 +1368,11 @@ details[open] .accordion__icon::after {
   border-top: 1px solid var(--chip-border);
 }
 .usp__item .label {
-  color: var(--color-silver);
+  color: var(--fg-accent);
 }
 .usp__text {
   color: var(--fg-heading);
-  font-size: var(--text-body);
+  font-size: var(--text-copy);
 }
 @media (min-width: 768px) {
   .usp {
@@ -1409,8 +1454,8 @@ details[open] .accordion__icon::after {
   bottom: var(--spacing-16);
   padding: 2px var(--spacing-12);
   border-radius: var(--radius-full);
-  background: rgba(15, 16, 17, 0.6);
-  color: var(--color-cloud);
+  background: rgba(11, 29, 58, 0.66);
+  color: var(--brand-ivory);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
 }
@@ -1495,7 +1540,7 @@ details[open] .accordion__icon::after {
   border-top: 1px solid var(--tile-line);
 }
 .service__foot .label {
-  color: var(--tile-fg);
+  color: var(--fg-body);
 }
 /* Whole tile is the hit area; the visible link stays the focus target */
 .service__link::after {
@@ -1585,7 +1630,7 @@ details[open] .accordion__icon::after {
   grid-template-rows: auto 1fr;
   overflow: hidden;
   border-radius: var(--radius-featurecards);
-  background: var(--gradient-sky-descent);
+  background: var(--gradient-descent);
 }
 .pair__media {
   aspect-ratio: 4 / 3;
@@ -1606,7 +1651,7 @@ details[open] .accordion__icon::after {
 }
 .motif__line {
   fill: none;
-  stroke: var(--color-pure);
+  stroke: var(--motif-stroke);
   stroke-width: 1.1;
   stroke-opacity: 0.62;
   stroke-linecap: round;
@@ -1616,7 +1661,7 @@ details[open] .accordion__icon::after {
   stroke-opacity: 0.26;
 }
 .motif__node {
-  fill: var(--color-cloud);
+  fill: var(--motif-node);
 }
 .motif * {
   transform-box: fill-box;
@@ -1827,7 +1872,7 @@ details[open] .accordion__icon::after {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  border: 1px solid var(--fg-muted);
+  border: 1px solid var(--accent);
 }
 @media (max-width: 639px) {
   .themes {
@@ -1861,8 +1906,8 @@ details[open] .accordion__icon::after {
   margin: 0;
   padding: var(--spacing-40) var(--card-padding);
   border-radius: var(--radius-featurecards);
-  background: var(--color-iris-gleam);
-  color: var(--color-void);
+  background: var(--brand-midnight);
+  color: var(--fg-heading);
 }
 .quote__tile blockquote {
   margin: 0;
@@ -1878,7 +1923,7 @@ details[open] .accordion__icon::after {
   text-wrap: balance;
 }
 .quote__by {
-  color: var(--color-void);
+  color: var(--fg-accent);
 }
 @media (min-width: 900px) {
   .quote__tile {
@@ -1903,7 +1948,7 @@ details[open] .accordion__icon::after {
 /* Same line language as the Tilgang motifs, on a solid Deep Iris tile
    (a DS chromatic fill, as on the "Spirituel vejledning" service card) */
 .leadership__figure {
-  background: var(--color-deep-iris);
+  background: var(--brand-petrol);
 }
 .leadership__body {
   display: grid;
@@ -1950,15 +1995,25 @@ details[open] .accordion__icon::after {
   gap: var(--spacing-40);
   align-items: center;
 }
+/* Podcast cover: straight, framed in white, resting on a soft shadow */
+.podcast__cover,
+.podcast-hero__cover {
+  overflow: hidden;
+  border: 6px solid #ffffff;
+  border-radius: var(--radius-cards);
+  background: #ffffff;
+  box-shadow:
+    0 2px 4px rgba(11, 29, 58, 0.06),
+    0 14px 32px rgba(11, 29, 58, 0.12);
+}
+.podcast__cover img,
+.podcast-hero__cover img {
+  border-radius: calc(var(--radius-cards) - 6px);
+  /* the cover file has a thin dark rule on its outer edge; crop it inside the frame */
+  transform: scale(1.03);
+}
 .podcast__cover {
   width: min(100%, 240px);
-  overflow: hidden;
-  border-radius: var(--radius-cards);
-  transform: rotate(-3deg);
-  transition: transform 0.8s var(--ease-atmospheric);
-}
-.podcast:hover .podcast__cover {
-  transform: rotate(0deg);
 }
 .podcast .btn-row {
   padding-top: var(--spacing-8);
@@ -2003,7 +2058,7 @@ details[open] .accordion__icon::after {
   min-height: min(100vh, 820px);
   overflow: hidden;
   isolation: isolate;
-  background: var(--color-abyss);
+  background: var(--brand-midnight);
 }
 .final-cta__media {
   position: absolute;
@@ -2013,7 +2068,7 @@ details[open] .accordion__icon::after {
 /* A field of fine compass needles that turn towards one node ("din retning").
    Drawn by site.js on the Sky Atmosphere panel; without JS the panel stays plain. */
 .final-cta__field {
-  background: var(--gradient-sky-atmosphere);
+  background: var(--gradient-night);
 }
 .final-cta__field canvas {
   display: block;
@@ -2028,7 +2083,7 @@ details[open] .accordion__icon::after {
   padding-block: var(--spacing-120);
 }
 .final-cta__inner .label {
-  color: var(--color-cloud);
+  color: var(--fg-accent);
 }
 .final-cta__title {
   max-width: 12ch;
@@ -2038,4 +2093,969 @@ details[open] .accordion__icon::after {
     width: 100%;
     flex-direction: column;
   }
+}
+
+/* =====================================================================
+   Ydelser — Session / Forløb tab bar
+   One segmented control (glass track, white pill that slides to the active
+   tab, the same white-on-black voice as the primary button) switches between
+   the two kinds of offer. Only the selected category's tiles are shown.
+   Without JS the bar is hidden and both panels stack, each with its caption.
+   ===================================================================== */
+
+.tabs__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-16) var(--spacing-32);
+  margin-bottom: var(--spacing-32);
+}
+
+.tabs__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 420px);
+  padding: var(--spacing-4);
+  border-radius: var(--radius-pillbuttons);
+  background: var(--glass-fill);
+  border: 1px solid var(--chip-border);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.tabs__indicator {
+  position: absolute;
+  top: var(--spacing-4);
+  bottom: var(--spacing-4);
+  left: var(--spacing-4);
+  width: calc(50% - var(--spacing-4));
+  border-radius: inherit;
+  background: var(--btn-bg);
+  transform: translateX(calc(var(--tab-index, 0) * 100%));
+  transition: transform 0.6s var(--ease-atmospheric);
+}
+
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-12);
+  min-height: 48px;
+  padding: var(--spacing-12) var(--spacing-20);
+  border-radius: var(--radius-pillbuttons);
+  font-family: var(--font-lyon-display);
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-heading);
+  transition: color 0.4s var(--ease-quick);
+}
+.tabs__tab:hover {
+  color: var(--fg-accent);
+}
+.tabs__tab[aria-selected='true'] {
+  color: var(--btn-fg);
+  font-style: italic;
+}
+.tabs__tab:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--radius-pillbuttons);
+}
+
+.tabs__hint {
+  color: var(--fg-body);
+}
+
+/* Panels */
+.tabs__panel {
+  display: grid;
+  gap: var(--element-gap);
+}
+.tabs__panel[hidden] {
+  display: none;
+}
+.tabs__panel:focus-visible {
+  outline-offset: 8px;
+  border-radius: var(--radius-featurecards);
+}
+.tabs__caption {
+  display: none;
+}
+
+.js .tabs__panel.is-entering > * {
+  animation: panel-in 0.8s var(--ease-atmospheric) both;
+}
+.js .tabs__panel.is-entering > *:nth-child(3) {
+  animation-delay: 0.08s;
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+/* No JS: no switch, both categories listed one after the other */
+.no-js .tabs__bar {
+  display: none;
+}
+.no-js .tabs__caption {
+  display: block;
+  grid-column: 1 / -1;
+  margin-top: var(--spacing-24);
+}
+
+@media (max-width: 639px) {
+  .tabs__list {
+    width: 100%;
+  }
+  .tabs__tab {
+    font-size: 20px;
+    padding-inline: var(--spacing-12);
+  }
+  .tabs__hint {
+    display: none;
+  }
+}
+
+/* ---------- Offer tiles ---------- */
+.offers .service {
+  min-height: 420px;
+}
+.offers .service:hover,
+.offers .service:focus-within {
+  transform: none;
+}
+.service__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--spacing-12);
+  padding-top: var(--spacing-16);
+  border-top: 1px solid var(--tile-line);
+}
+.service__facts li {
+  display: grid;
+  gap: 2px;
+  color: var(--tile-fg);
+  font-family: var(--font-lyon-display);
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.15;
+  letter-spacing: var(--tracking-display);
+}
+.service__facts .label {
+  color: var(--tile-muted);
+  font-family: var(--font-roboto-mono);
+  letter-spacing: var(--tracking-mono);
+}
+.offers .service__foot {
+  flex-wrap: wrap;
+}
+.offers .service__facts + .service__foot {
+  padding-top: 0;
+  border-top: 0;
+}
+@media (max-width: 479px) {
+  .service__facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service__facts li {
+    grid-template-columns: 8rem 1fr;
+    align-items: baseline;
+  }
+}
+
+/* Titles line up across tiles; facts + actions sit on the bottom edge */
+.offers .service__body {
+  margin-top: var(--spacing-24);
+}
+.offers .service__facts {
+  margin-top: auto;
+}
+.offers .service:not(:has(.service__facts)) .service__foot {
+  margin-top: auto;
+}
+
+/* One full-width card per tab. On wide screens the card reads in two columns:
+   title and text on the left, the key facts as a quiet list on the right,
+   actions along the bottom. */
+@media (min-width: 900px) {
+  .offers .service {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      'label label'
+      'body  facts'
+      'foot  foot';
+    column-gap: var(--spacing-100);
+    row-gap: var(--spacing-48);
+    min-height: 0;
+    padding: var(--spacing-60);
+  }
+  .offers .service > .label { grid-area: label; }
+  .offers .service__body {
+    grid-area: body;
+    align-self: end;
+    margin-top: 0;
+  }
+  .offers .service__body .tile__title {
+    font-size: clamp(40px, 4.4vw, 56px);
+  }
+  .offers .service__facts {
+    grid-area: facts;
+    align-self: end;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+  }
+  .offers .service__facts li {
+    grid-template-columns: 9rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: var(--spacing-16);
+    border-bottom: 1px solid var(--tile-line);
+  }
+  .offers .service__facts li:first-child {
+    border-top: 1px solid var(--tile-line);
+  }
+  .offers .service__foot {
+    grid-area: foot;
+    justify-content: flex-start;
+    gap: var(--spacing-32);
+  }
+}
+
+/* =====================================================================
+   Subpages — Session, Forløb, Shop, Om, Podcast, Kontakt
+   Same three voices, same Sky Atmosphere panel, same card rhythm as the
+   homepage. Every subpage opens with a page hero (breadcrumb, serif title,
+   lead, actions, glass fact strip) and closes with the needle-field CTA.
+   ===================================================================== */
+
+/* ---------- Page hero ---------- */
+.page-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--nav-height) + var(--spacing-120));
+  padding-bottom: var(--spacing-40);
+}
+.page-hero__inner {
+  display: grid;
+  justify-items: start;
+  gap: var(--spacing-32);
+  max-width: 880px;
+}
+.page-hero__title {
+  max-width: 13ch;
+}
+.page-hero__lead {
+  max-width: 58ch;
+  color: var(--fg-body);
+}
+.page-hero .usp {
+  margin-top: var(--spacing-100);
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-12);
+  color: var(--fg-body);
+}
+.crumbs a {
+  color: var(--fg-body);
+  transition: color var(--duration-quick) var(--ease-quick);
+}
+.crumbs a:hover {
+  color: var(--fg-heading);
+}
+.crumbs__sep {
+  width: var(--spacing-24);
+  height: 1px;
+  background: var(--accent);
+}
+.crumbs [aria-current] {
+  color: var(--fg-heading);
+}
+.pill--status {
+  padding: 6px var(--spacing-16);
+}
+.pill--status .pill__dot {
+  width: 6px;
+  height: 6px;
+  opacity: 1;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(183, 169, 138, 0.7);
+  animation: status-pulse 2.5s var(--ease-atmospheric) infinite;
+}
+@keyframes status-pulse {
+  70% { box-shadow: 0 0 0 8px rgba(183, 169, 138, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(183, 169, 138, 0); }
+}
+@media (min-width: 900px) {
+  .usp--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 768px) and (max-width: 899px) {
+  .usp--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .usp--4 .usp__item:nth-child(3) {
+    border-left: 0;
+    border-top: 1px solid var(--chip-border);
+  }
+  .usp--4 .usp__item:nth-child(4) {
+    border-top: 1px solid var(--chip-border);
+  }
+}
+@media (max-width: 639px) {
+  .page-hero {
+    padding-top: calc(var(--nav-height) + var(--spacing-60));
+    padding-bottom: var(--spacing-16);
+  }
+  .page-hero__inner {
+    gap: var(--spacing-24);
+  }
+  .page-hero .usp {
+    margin-top: var(--spacing-60);
+  }
+  .page-hero .btn-row {
+    width: 100%;
+    flex-direction: column;
+  }
+  .page-hero .btn-row .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- Split: heading left, content right ---------- */
+.split {
+  display: grid;
+  gap: var(--spacing-40);
+}
+.split__head {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-24);
+}
+.split__head .display-sm {
+  max-width: 11ch;
+}
+.split__body {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-32);
+}
+.lede {
+  font-family: var(--font-lyon-display);
+  font-size: clamp(26px, 2.8vw, 34px);
+  line-height: 1.2;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-heading);
+  text-wrap: balance;
+  max-width: 26ch;
+}
+.lede em {
+  font-style: italic;
+}
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--spacing-100);
+  }
+  /* Right column starts on the heading's cap line, not on the eyebrow above it
+     (eyebrow 24px line + 24px gap) */
+  .split > .split__body {
+    padding-top: var(--spacing-48);
+  }
+  .split__head--sticky {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--spacing-40));
+  }
+}
+
+/* ---------- Offer detail + booking ticket (Session) ---------- */
+.offer {
+  display: grid;
+  gap: var(--spacing-48);
+}
+.offer__body {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-32);
+}
+.offer__title {
+  max-width: 10ch;
+}
+.for-list {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.for-list li {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--spacing-16);
+  padding-block: var(--spacing-20);
+  border-bottom: 1px solid var(--line);
+}
+.for-list .label {
+  line-height: 1.5;
+  padding-top: 3px;
+}
+.ticket {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-24);
+  padding: var(--spacing-40) var(--card-padding);
+}
+.ticket__price {
+  font-family: var(--font-lyon-display);
+  font-size: clamp(52px, 6vw, 72px);
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+}
+.ticket__price {
+  color: var(--fg-heading);
+}
+.ticket__price small {
+  font-size: 0.4em;
+  letter-spacing: 0;
+}
+.ticket .facts {
+  border-top-color: var(--line);
+}
+.ticket .facts > div {
+  grid-template-columns: minmax(0, 7.5rem) minmax(0, 1fr);
+}
+.ticket .facts dt {
+  color: var(--fg-accent);
+}
+.ticket .btn {
+  width: 100%;
+}
+.ticket__note {
+  color: var(--fg-body);
+}
+@media (min-width: 1024px) {
+  .offer {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--spacing-100);
+    align-items: start;
+  }
+  .ticket {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--spacing-40));
+  }
+}
+
+/* ---------- Card grids ---------- */
+.cards {
+  display: grid;
+  gap: var(--element-gap);
+}
+.cards .card {
+  display: grid;
+  align-content: start;
+  gap: var(--element-gap);
+}
+.cards .card .label {
+  margin-bottom: var(--spacing-24);
+}
+.card__icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: var(--spacing-32);
+}
+.card__icon .motif__line {
+  stroke-opacity: 0.8;
+}
+@media (min-width: 768px) {
+  .cards--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  .cards--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Two large chromatic tiles (Forløb contents) */
+.duo {
+  display: grid;
+  gap: var(--element-gap);
+}
+.duo .tile {
+  min-height: 380px;
+}
+.duo .tile__text {
+  max-width: 52ch;
+}
+@media (min-width: 900px) {
+  .duo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Timeline (Forløb: Sådan foregår det) ---------- */
+.timeline {
+  display: grid;
+  padding: 0;
+  list-style: none;
+}
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--spacing-24);
+  padding-bottom: var(--spacing-40);
+}
+.timeline__item::before {
+  content: '';
+  position: absolute;
+  left: 23.5px;
+  top: 56px;
+  bottom: 8px;
+  width: 1px;
+  background: linear-gradient(var(--line-strong), var(--line));
+}
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+.timeline__item:last-child::before {
+  display: none;
+}
+.timeline__item--loop .steps__num {
+  border-style: dashed;
+}
+.timeline__body {
+  display: grid;
+  gap: var(--spacing-8);
+  padding-top: 10px;
+}
+.timeline__title {
+  font-family: var(--font-lyon-display);
+  font-weight: var(--font-weight-display);
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-heading);
+}
+.timeline__body p {
+  max-width: 52ch;
+}
+
+/* ---------- Investment / inverted statement ---------- */
+.statement {
+  display: grid;
+  gap: var(--spacing-32);
+  padding: var(--spacing-48) var(--card-padding);
+}
+.statement__title {
+  font-family: var(--font-lyon-display);
+  font-weight: var(--font-weight-display);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1;
+  letter-spacing: var(--tracking-display);
+  max-width: 16ch;
+}
+.statement__title em {
+  font-style: italic;
+}
+.statement p {
+  max-width: 52ch;
+  color: var(--fg-body);
+}
+.statement__title {
+  color: var(--fg-heading);
+}
+@media (min-width: 900px) {
+  .statement {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding: var(--spacing-60);
+  }
+}
+
+/* ---------- Callout: links one offer to the next ---------- */
+.callout {
+  display: grid;
+  gap: var(--spacing-32);
+  align-items: center;
+}
+.callout__text {
+  display: grid;
+  gap: var(--spacing-16);
+}
+.callout__text p:not(.label) {
+  max-width: 52ch;
+}
+@media (min-width: 900px) {
+  .callout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--spacing-60);
+  }
+}
+@media (min-width: 1024px) {
+  .module.callout {
+    padding: var(--spacing-60) 90px;
+  }
+}
+
+/* Related offers at the foot of a service page */
+.related {
+  display: grid;
+  gap: var(--element-gap);
+}
+.related .tile {
+  min-height: 260px;
+  transition: transform 0.5s var(--ease-atmospheric);
+}
+.related .tile:hover,
+.related .tile:focus-within {
+  transform: translateY(-4px);
+}
+.related .service__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+@media (min-width: 768px) {
+  .related {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- Shop: coming-soon panel ---------- */
+.soon {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--radius-featurecards);
+  background: var(--gradient-descent);
+}
+.soon__media {
+  aspect-ratio: 4 / 3;
+}
+.soon__body {
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--spacing-24);
+  padding: var(--card-padding);
+}
+.soon__title {
+  font-family: var(--font-lyon-display);
+  font-weight: var(--font-weight-display);
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.95;
+  letter-spacing: var(--tracking-display);
+  color: var(--fg-heading);
+}
+.soon__title em {
+  font-style: italic;
+}
+.soon__body p:not(.label) {
+  max-width: 40ch;
+  color: var(--fg-body);
+}
+@media (min-width: 900px) {
+  .soon {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    background: linear-gradient(90deg, #0b1d3a, #13294a 55%, #1c3a5e);
+  }
+  .soon__media {
+    order: 2;
+    aspect-ratio: auto;
+    min-height: 460px;
+  }
+  .soon__body {
+    padding: var(--spacing-60);
+  }
+}
+
+/* Foundation motif: three layers laid one on top of the other */
+.motif__layer {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: motif-lay 9s var(--ease-atmospheric) infinite;
+  animation-delay: calc(var(--k) * 0.9s);
+}
+.motif__rise {
+  animation: motif-rise 9s var(--ease-atmospheric) infinite;
+}
+@keyframes motif-lay {
+  0% { stroke-dashoffset: 1; opacity: 1; }
+  30%, 80% { stroke-dashoffset: 0; opacity: 1; }
+  95%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes motif-rise {
+  0%, 20% { transform: translateY(70px); opacity: 0; }
+  50%, 80% { transform: translateY(0); opacity: 1; }
+  95%, 100% { transform: translateY(0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motif__layer {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Om ---------- */
+.portrait {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-featurecards);
+  aspect-ratio: 4 / 5;
+}
+.portrait picture,
+.portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+.bio {
+  display: grid;
+  gap: var(--spacing-48);
+}
+.bio__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--element-gap);
+}
+.bio__aside .stats {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bio__aside .stats__item {
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: baseline;
+}
+@media (min-width: 1024px) {
+  .bio {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--spacing-100);
+    align-items: start;
+  }
+  .bio__aside {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--spacing-40));
+  }
+}
+.manifest {
+  display: grid;
+  gap: var(--spacing-40);
+  text-align: center;
+  justify-items: center;
+}
+.manifest .display-sm {
+  max-width: 16ch;
+}
+.manifest .prose p {
+  margin-inline: auto;
+}
+.manifest .themes {
+  margin-top: var(--spacing-40);
+}
+
+/* ---------- Podcast ---------- */
+.podcast-hero {
+  display: grid;
+  gap: var(--spacing-48);
+  align-items: center;
+}
+.podcast-hero__cover {
+  width: min(100%, 420px);
+  border-width: 8px;
+}
+.podcast-hero__cover img {
+  border-radius: calc(var(--radius-cards) - 8px);
+}
+@media (min-width: 900px) {
+  .podcast-hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--spacing-100);
+  }
+}
+.platforms {
+  display: grid;
+  gap: var(--element-gap);
+  padding: 0;
+  list-style: none;
+}
+.platform {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-24);
+}
+.platform .card__title {
+  font-size: clamp(26px, 2.6vw, 32px);
+}
+.platform__arrow {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  color: var(--fg-heading);
+  transition:
+    background-color var(--duration-quick) var(--ease-quick),
+    color var(--duration-quick) var(--ease-quick);
+}
+.platform__arrow svg {
+  width: 16px;
+  height: 16px;
+}
+.platform:hover .platform__arrow {
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
+  color: var(--btn-fg);
+}
+.platform a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* ---------- Kontakt ----------
+   Details as one quiet column (no boxes), the form as the only surface. */
+.contact {
+  display: grid;
+  gap: var(--spacing-60);
+}
+.contact__info {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-40);
+}
+.contact__info .heading-lg {
+  max-width: 18ch;
+  line-height: 1.05;
+}
+.contact__facts > div {
+  grid-template-columns: minmax(0, 6rem) minmax(0, 1fr);
+}
+.contact__facts dd {
+  color: var(--fg-body);
+}
+.contact__facts a {
+  color: var(--fg-heading);
+}
+.contact__book {
+  width: fit-content;
+}
+@media (min-width: 1024px) {
+  .contact {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--spacing-100);
+    align-items: start;
+  }
+  .module.contact__form {
+    padding: var(--spacing-60);
+  }
+}
+
+.form {
+  display: grid;
+  gap: var(--spacing-24);
+}
+.form__row {
+  display: grid;
+  gap: var(--spacing-24);
+}
+@media (min-width: 640px) {
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.field {
+  display: grid;
+  gap: var(--spacing-8);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.field > .label,
+.field legend {
+  padding: 0;
+  margin-bottom: var(--spacing-8);
+}
+.input {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px var(--spacing-16);
+  border-radius: var(--radius-inputs);
+  border: 1px solid var(--field-border);
+  background: var(--bg-canvas);
+  color: var(--fg-heading);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  transition:
+    border-color var(--duration-quick) var(--ease-quick),
+    background-color var(--duration-quick) var(--ease-quick);
+}
+.input::placeholder {
+  color: var(--fg-muted);
+}
+.input:hover {
+  border-color: var(--fg-body);
+}
+.input:focus-visible {
+  outline: none;
+  border-color: var(--fg-heading);
+  box-shadow: 0 0 0 1px var(--fg-heading);
+}
+textarea.input {
+  min-height: 160px;
+  resize: vertical;
+}
+.form__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--spacing-16) var(--spacing-24);
+  padding-top: var(--spacing-8);
+}
+.form__note {
+  max-width: 36ch;
+}
+.form__status {
+  color: var(--fg-heading);
+}
+.form__status:empty {
+  display: none;
+}
+
+/* Quote directly after a section: no second top space */
+.quote--flush {
+  padding-top: 0;
+}
+
+/* Duo + related tiles: titles line up at the top, not pushed to the bottom */
+.duo .tile,
+.related .tile {
+  justify-content: flex-start;
+}
+.duo .service__body {
+  margin-top: var(--spacing-60);
+}
+.related .service__body {
+  margin-top: var(--spacing-32);
+}
+.related .service__link {
+  margin-top: auto;
+  width: fit-content;
 }

@@ -66,7 +66,7 @@
       toggle.focus();
     }
   });
-  window.matchMedia('(min-width: 900px)').addEventListener('change', (e) => {
+  window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => {
     if (e.matches) setMenu(false);
   });
 
@@ -92,6 +92,67 @@
       { rootMargin: '-45% 0px -50% 0px' }
     );
     sections.forEach((s) => spy.observe(s));
+  }
+
+  /* ---------- Ydelser: Session / Forløb tabs (WAI-ARIA tabs pattern) ---------- */
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const list = root.querySelector('[role="tablist"]');
+    const hints = [...root.querySelectorAll('[data-tab-hint]')];
+
+    const select = (index, { focus = false, animate = true } = {}) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+        panels[i].classList.toggle('is-entering', on && animate);
+      });
+      hints.forEach((h) => (h.hidden = h.dataset.tabHint !== tabs[index].dataset.tab));
+      list.style.setProperty('--tab-index', index);
+      if (focus) tabs[index].focus();
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(i));
+      tab.addEventListener('keydown', (e) => {
+        const last = tabs.length - 1;
+        const next = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        select(next, { focus: true });
+      });
+    });
+    panels.forEach((p) => p.addEventListener('animationend', () => p.classList.remove('is-entering')));
+
+    // In-panel shortcuts ("Se forløb") switch tab instead of leaving the page
+    root.querySelectorAll('[data-tab-switch]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const i = tabs.findIndex((t) => t.dataset.tab === link.dataset.tabSwitch);
+        if (i < 0) return;
+        e.preventDefault();
+        select(i, { focus: true });
+        root.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+
+    select(Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true')), { animate: false });
+  });
+
+  /* ---------- Contact form: compose the message in the visitor's mail app ---------- */
+  const mailForm = document.querySelector('[data-mail-form]');
+  if (mailForm) {
+    const status = mailForm.querySelector('[data-form-status]');
+    mailForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!mailForm.reportValidity()) return;
+      const d = new FormData(mailForm);
+      const subject = `${d.get('emne') || 'Henvendelse'} — ${d.get('navn')}`;
+      const body = `${d.get('besked') || ''}\n\n${d.get('navn')}\n${d.get('email')}`;
+      window.location.href = `mailto:${mailForm.dataset.mailForm}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = 'Din mail åbner nu i dit mailprogram. Tryk send dér for at sende beskeden.';
+    });
   }
 
   /* ---------- Reveal on scroll ---------- */
@@ -208,18 +269,18 @@
         const len = 5 + near * 4; // half-length in px
         const cx = Math.cos(n.a) * len;
         const cy = Math.sin(n.a) * len;
-        ctx.strokeStyle = `rgba(255, 255, 255, ${(0.14 + near * 0.5) * fade})`;
+        ctx.strokeStyle = `rgba(250, 248, 240, ${(0.12 + near * 0.5) * fade})`; // Warm Ivory
         ctx.beginPath();
         ctx.moveTo(n.x - cx, n.y - cy);
         ctx.lineTo(n.x + cx, n.y + cy);
         ctx.stroke();
       }
       // The node everything turns towards
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+      ctx.strokeStyle = 'rgba(183, 169, 138, 0.9)'; // Soft Champagne
       ctx.beginPath();
       ctx.arc(target.x, target.y, 9, 0, Math.PI * 2);
       ctx.stroke();
-      ctx.fillStyle = '#f5f5f7';
+      ctx.fillStyle = '#b7a98a';
       ctx.beginPath();
       ctx.arc(target.x, target.y, 2.5, 0, Math.PI * 2);
       ctx.fill();
