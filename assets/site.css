@@ -1384,10 +1384,11 @@ details[open] .accordion__icon::after {
   }
 }
 
-/* Long atmospheric entrance (2.5s, DS motion spec) */
+/* Long atmospheric entrance (2.5s, DS motion spec): each element settles
+   downward from just above its place, in reading order from top to bottom */
 .js [data-hero] {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, -18px, 0);
   animation: hero-in var(--duration-atmospheric) var(--ease-atmospheric) forwards;
 }
 .js [data-hero='2'] { animation-delay: 0.15s; }
