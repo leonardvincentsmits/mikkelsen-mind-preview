@@ -2258,13 +2258,27 @@ details[open] .accordion__icon::after {
   padding-top: 0;
   border-top: 0;
 }
-@media (max-width: 479px) {
+/* Narrow screens: the facts read as a quiet list — one row each, a fine rule
+   under every row, label and value on a shared baseline (as on desktop). */
+@media (max-width: 639px) {
   .service__facts {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-top: 0;
+    border-top: 0;
   }
   .service__facts li {
-    grid-template-columns: 8rem 1fr;
+    grid-template-columns: 7.5rem minmax(0, 1fr);
     align-items: baseline;
+    gap: var(--spacing-16);
+    padding-block: var(--spacing-16);
+    border-bottom: 1px solid var(--tile-line);
+  }
+  .service__facts li:first-child {
+    border-top: 1px solid var(--tile-line);
+  }
+  .offers .service__foot {
+    padding-top: var(--spacing-8);
   }
 }
 
